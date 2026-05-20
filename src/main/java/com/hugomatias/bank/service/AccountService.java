@@ -1,6 +1,8 @@
 package com.hugomatias.bank.service;
 
 import com.hugomatias.bank.entity.Account;
+import com.hugomatias.bank.repository.AccountRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -9,38 +11,32 @@ import java.util.List;
 
 @Service
 public class AccountService {
-    List<Account> accounts = new ArrayList<>();
+    @Autowired
+    AccountRepository accountRepository;
 
     public Account addAccount(Account account){
-        accounts.add(account);
+        accountRepository.save(account);
         return account;
     }
 
     public List<Account> getAccounts(){
-        return accounts;
+        return accountRepository.findAll();
     }
 
     public Account getById(Long id){
-       Account account = getAccounts().stream().filter(ac -> ac.getId().equals(id)).findFirst().orElse(null);
-       return account;
+        return accountRepository.findById(id).get();
     }
 
     public Account deposit(BigDecimal amount, Long id){
-        Account account = getAccounts().stream().filter(ac -> ac.getId().equals(id)).findFirst().orElse(null);
-        if (account != null){
-           account.setBalance(account.getBalance().add(amount));
-           return account;
-        }
-        return null;
+        Account account =accountRepository.findById(id).orElse(null);
+        account.setBalance(account.getBalance().add(amount));
+        return accountRepository.save(account);
     }
 
     public Account withdrawal(BigDecimal amount, Long id){
-        Account account = getAccounts().stream().filter(ac -> ac.getId().equals(id)).findFirst().orElse(null);
-        if (account != null){
-            account.setBalance(account.getBalance().subtract(amount));
-            return account;
-        }
-        return null;
+        Account account =accountRepository.findById(id).orElse(null);
+        account.setBalance(account.getBalance().subtract(amount));
+        return accountRepository.save(account);
     }
 
 }

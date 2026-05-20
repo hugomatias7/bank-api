@@ -1,15 +1,20 @@
 package com.hugomatias.bank.entity;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 
+@Entity
 public class Account {
+
     private String holderName;
+    @Id
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
     private BigDecimal balance;
 
-    public Account(String holderName, long id, BigDecimal balance) {
+    public Account(String holderName, BigDecimal balance) {
         this.holderName = holderName;
-        this.id = id;
         this.balance = balance;
     }
 
@@ -28,9 +33,6 @@ public class Account {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getHolderName() {
         return holderName;
